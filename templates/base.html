@@ -6,7 +6,7 @@
   <title>Lemari Digital</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="topbar">
     <a class="brand" href="{{ url_for('index') }}">Lemari Digital</a>
     <nav aria-label="Navigasi utama">

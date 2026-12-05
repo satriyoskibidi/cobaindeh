@@ -1,15 +1,19 @@
-{% extends "base.html" %}{% block body %}
-<section class="page-shell">
+{% extends "base.html" %}
+{% block body_class %}add-page-body{% endblock %}
+{% block body %}
+<section class="add-page">
   <h1>Tambah baju</h1>
-  <form method="post" enctype="multipart/form-data" class="form">
-  <label>Foto pakaian<input type="file" name="photo" accept="image/*" required></label>
-  <label>Nama<input name="name" placeholder="mis. Kemeja flanel biru"></label>
-  <div class="form row">
-    <label>Kategori<select name="category">{% for c in cats %}<option>{{ c }}</option>{% endfor %}</select></label>
-    <label>Gaya<select name="style">{% for s in styles %}<option>{{ s }}</option>{% endfor %}</select></label>
-  </div>
-  <label>Ketebalan bahan<select name="warmth">{% for w in warmth %}<option {{ 'selected' if w == 'sedang' }}>{{ w }}</option>{% endfor %}</select></label>
-  <label>Warna<select name="color"><option value="auto">Deteksi otomatis dari foto</option>{% for c in colors %}<option>{{ c }}</option>{% endfor %}</select></label>
-  <button>Simpan ke lemari</button></form>
+  <form method="post" enctype="multipart/form-data" class="add-form">
+    <div class="add-form-column">
+      <label>Foto pakaian<input type="file" name="photo" accept="image/*" required></label>
+      <label>Nama<input name="name"></label>
+      <label>Kategori<select name="category">{% for c in cats %}<option>{{ c }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="add-form-column">
+      <label>Gaya<select name="style">{% for s in styles %}<option>{{ s }}</option>{% endfor %}</select></label>
+      <label>Ketebalan bahan<select name="warmth">{% for w in warmth %}<option {{ 'selected' if w == 'sedang' }}>{{ w }}</option>{% endfor %}</select></label>
+      <button>Simpan ke lemari</button>
+    </div>
+  </form>
 </section>
 {% endblock %}

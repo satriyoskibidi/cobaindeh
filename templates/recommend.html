@@ -1,11 +1,15 @@
-{% extends "base.html" %}{% block body %}
-<section class="page-shell">
-  <h1>Rekomendasi <span style="color:var(--red)">outfit</span></h1>
-  <form method="post" class="form row">
-  <label>Cuaca<select name="weather">{% for w in weathers %}<option {{ 'selected' if w == weather }}>{{ w }}</option>{% endfor %}</select></label>
-  <label>Acara<select name="occasion">{% for o in occasions %}<option {{ 'selected' if o == occasion }}>{{ o }}</option>{% endfor %}</select></label>
-  <button>Cari outfit</button></form>
-  {% if results is not none and not results %}<p class="empty">Belum ada kombinasi yang cocok. Tambahkan minimal satu atasan dan satu bawahan dengan gaya yang sesuai acara.</p>{% endif %}
+{% extends "base.html" %}
+{% block body_class %}art-page-body recommend-page-body{% endblock %}
+{% block body %}
+<span class="recommend-right-inner" aria-hidden="true"></span>
+<section class="recommend-page">
+  <h1>Rekomendasi<br>outfit</h1>
+  <form method="post" class="recommend-form">
+    <label>Cuaca<select name="weather">{% for w in weathers %}<option {{ 'selected' if w == weather }}>{{ w }}</option>{% endfor %}</select></label>
+    <label>Acara<select name="occasion">{% for o in occasions %}<option {{ 'selected' if o == occasion }}>{{ o }}</option>{% endfor %}</select></label>
+    <button>Cari outfit</button>
+  </form>
+  {% if results is not none and not results %}<p class="recommend-empty">Belum ada kombinasi yang cocok. Tambahkan minimal satu atasan dan satu bawahan dengan gaya yang sesuai acara.</p>{% endif %}
   {% for r in results or [] %}
   <section class="outfit"><div class="strip">{% for i in r['items'] %}<figure><img src="{{ url_for('img', key=i.image_key) }}" alt=""><figcaption>{{ i.name }}</figcaption></figure>{% endfor %}</div>
   <ul>{% for n in r['notes'] %}<li>{{ n }}</li>{% endfor %}</ul>
