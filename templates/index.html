@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero-page">
+  <div class="hero-copy">
+    <h1>Lemari <span>kamu <small>{{ items|length }} item</small></span></h1>
+    <div class="chips"><a class="{{ '' if cat else 'on' }}" href="{{ url_for('index') }}">Semua</a>
+    {% for c in cats %}<a class="{{ 'on' if cat == c }}" href="{{ url_for('index', cat=c) }}">{{ c }}</a>{% endfor %}</div>
+    {% if not items %}<p class="empty">Lemari masih kosong. <a href="{{ url_for('add') }}">Tambah baju pertamamu</a> untuk mulai mix-and-match.</p>{% endif %}
+    {% if items %}<div class="grid">{% for i in items %}
+    <div class="tag"><img src="{{ url_for('img', key=i.image_key) }}" alt="{{ i.name }}" loading="lazy">
+    <b>{{ i.name }}</b>
+    <span><i class="dot" style="background:{{ rgb(i.color) }}"></i>{{ i.color }}, {{ i.category }}</span>
+    <small>{{ i.style }} | Dipakai {{ i.wear_count }} kali</small>
+    <form method="post" action="{{ url_for('delete', iid=i.id) }}" onsubmit="return confirm('Hapus baju ini?')"><button class="link">Hapus</button></form></div>
+    {% endfor %}</div>{% endif %}
+  </div>
+  <aside class="hero-visual" aria-label="Ilustrasi lemari">
+    <div class="hanger"></div>
+  </aside>
+</section>
+{% endblock %}

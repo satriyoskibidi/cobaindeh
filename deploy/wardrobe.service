@@ -1,0 +1,13 @@
+[Unit]
+Description=Digital Wardrobe
+After=network.target mnt-data.mount
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/wardrobe
+EnvironmentFile=/opt/wardrobe/.env
+ExecStart=/opt/wardrobe/venv/bin/gunicorn -w 2 -b 0.0.0.0:5000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

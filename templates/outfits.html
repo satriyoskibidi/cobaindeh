@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<section class="page-shell">
+  <h1>Outfit <span style="color:var(--red)">tersimpan</span></h1>
+  {% if not outfits %}<p class="empty">Belum ada outfit. Buat dari halaman <a href="{{ url_for('recommend') }}">Rekomendasi</a>.</p>{% endif %}
+  {% for o, items in outfits %}
+  <section class="outfit"><h2>{{ o.name }} <small>{{ o.weather }}, {{ o.occasion }}</small></h2>
+  <div class="strip">{% for i in items %}<figure><img src="{{ url_for('img', key=i.image_key) }}" alt=""><figcaption>{{ i.name }}</figcaption></figure>{% endfor %}</div>
+  <div class="acts"><form method="post" action="{{ url_for('wear', oid=o.id) }}"><button>Pakai hari ini</button></form>
+  <form method="post" action="{{ url_for('delete_outfit', oid=o.id) }}"><button class="link">Hapus</button></form></div></section>
+  {% endfor %}
+</section>
+{% endblock %}
